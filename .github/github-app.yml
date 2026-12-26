@@ -1,0 +1,17 @@
+instructions: |
+  This repository is Gatherwell, a Node.js community-directory MVP.
+  Use the scripts below to run and test the app. Keep credentials in local
+  environment configuration and never commit them.
+
+scripts:
+  - name: Check runtime
+    command: node --version && npm --version
+    triggers:
+      - session.create
+  - name: Run Gatherwell
+    command: npm run dev
+  - name: Run tests
+    command: npm test
+
+server_ready_pattern: '(?i)Gatherwell is ready at (https?://\S+)'
+auto_open_in_browser: true
