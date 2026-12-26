@@ -1,0 +1,84 @@
+{
+  "name": "Gatherwell · Community submission review",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "community-submission",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "78b391c6-92e9-4c0d-944d-4d5d1b5d0b10",
+      "name": "Receive submission",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "gatherwell-community-submission"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const input = $input.first().json;\nconst event = input.body ?? input;\nconst community = event.community ?? {};\nconst hosts = {\n  whatsapp: ['chat.whatsapp.com'],\n  telegram: ['t.me', 'telegram.me'],\n  discord: ['discord.gg', 'discord.com'],\n  signal: ['signal.group'],\n  facebook: ['facebook.com', 'www.facebook.com', 'm.facebook.com'],\n  reddit: ['reddit.com', 'www.reddit.com'],\n  snapchat: ['snapchat.com', 'www.snapchat.com', 'snap.com'],\n};\nconst patterns = {\n  whatsapp: /^\\/[A-Za-z0-9_-]{10,100}\\/?$/,\n  telegram: /^\\/(?:\\+[A-Za-z0-9_-]{8,100}|joinchat\\/[A-Za-z0-9_-]{8,100})\\/?$/,\n  discord: /^\\/(?:invite\\/)?[A-Za-z0-9_-]{2,100}\\/?$/,\n  signal: /^\\/$/,\n  facebook: /^\\/groups\\/[A-Za-z0-9._-]{2,100}\\/?$/,\n  reddit: /^\\/r\\/[A-Za-z0-9_]{2,21}\\/?$/,\n  snapchat: /^\\/(?:add\\/[A-Za-z0-9._-]{2,100}|t\\/[A-Za-z0-9_-]{6,100})\\/?$/,\n};\nlet valid = false;\ntry {\n  const url = new URL(community.inviteUrl);\n  valid = url.protocol === 'https:'\n    && !url.username && !url.password && !url.port\n    && (hosts[community.platform] ?? []).includes(url.hostname.toLowerCase())\n    && (community.platform === 'signal' ? /^#[A-Za-z0-9_-]{10,100}$/.test(url.hash) : patterns[community.platform]?.test(url.pathname));\n} catch {}\nreturn [{ json: {\n  event: 'community.review_requested',\n  slug: community.slug ?? null,\n  platform: community.platform ?? null,\n  url_format_valid: valid,\n  review_required: true,\n  recommendation: valid ? 'Review the listing and invite manually before publishing.' : 'Reject or ask for a corrected platform invite link.',\n  note: 'URL shape is not proof that a group is active or safe. Do not fetch invite URLs. Any AI suggestion is advisory; always review manually.',\n  ai_suggestion: community.moderationSuggestion ?? null,\n} }];"
+      },
+      "id": "6be2e8ce-9cc8-4777-89d6-56394865cb79",
+      "name": "Check link shape only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "3a467d2c-c0ac-4094-9810-b12f1e6fbb12",
+      "name": "Return review status",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        720,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Receive submission": {
+      "main": [
+        [
+          {
+            "node": "Check link shape only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check link shape only": {
+      "main": [
+        [
+          {
+            "node": "Return review status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f0a86e93-f82b-4927-94a5-29ad1c70cb85",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

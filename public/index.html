@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5ef">
+  <meta name="description" content="Find your people in welcoming online communities, across the platforms you already use.">
+  <title>Gatherwell — find your people</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <!-- THESIS: A community directory should feel like a good introduction, not a link dump.
+       OWN-WORLD: Ink-green navigation, electric-lime wayfinding, soft chalk fields, and lively community marks.
+       STORY: Browse a few human-sized introductions, choose a platform and place, then open an invite when one is available.
+       FIRST VIEWPORT: Brand and add action above a split hero; a color-blocked discovery panel anchors the first listings.
+       FORM: Persuade-to-operate directory flow; bespoke composition with the product mechanism visible immediately. -->
+  <a class="skip-link" href="/#directory">Skip to communities</a>
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="Gatherwell home">
+      <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>gatherwell</span>
+    </a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="/#directory">Explore</a>
+      <a href="/#how-it-works">How it works</a>
+      <a href="/admin">Moderation</a>
+    </nav>
+    <button class="button button-dark header-submit" type="button" data-open-submit>Share a community <span aria-hidden="true">↗</span></button>
+    <button class="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Find your <span>kind</span><br>of community.</h1>
+        <p class="hero-intro">A little less scrolling alone. A lot more finding your people—wherever they gather online.</p>
+        <a class="text-link" href="#directory">Explore the directory <span aria-hidden="true">↓</span></a>
+        <div class="hero-people" aria-label="A variety of communities">
+          <span class="people-dot people-one">✳</span>
+          <span class="people-dot people-two">♫</span>
+          <span class="people-dot people-three">✎</span>
+          <span class="people-dot people-four">⌂</span>
+          <span class="people-caption">Made for every side of you</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Browse communities by platform and interest">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-card art-top">
+          <span class="art-icon art-icon-lime">✳</span>
+          <span><strong>Plant people</strong><small>grow together</small></span>
+          <span class="art-arrow">↗</span>
+        </div>
+        <div class="art-card art-bottom">
+          <span class="art-icon art-icon-blue">♫</span>
+          <span><strong>Music makers</strong><small>find your sound</small></span>
+          <span class="art-arrow">↗</span>
+        </div>
+        <div class="art-center">
+          <span class="center-spark">✳</span>
+          <span>your next<br>favorite corner</span>
+          <span class="center-dot"></span>
+        </div>
+        <span class="art-sticker sticker-left">online<br>together</span>
+        <span class="art-sticker sticker-right">all kinds<br>welcome</span>
+      </div>
+    </section>
+
+    <section class="platform-strip" aria-label="Browse by platform">
+      <p>Find your corner on</p>
+      <div id="platform-chips" class="platform-chips"></div>
+      <button class="plain-button clear-filters" type="button" data-clear-filters>Clear filters <span aria-hidden="true">×</span></button>
+    </section>
+
+    <section id="directory" class="directory-section">
+      <div class="directory-heading">
+        <div>
+          <h2>A good place to start.</h2>
+          <p>Little corners of the internet, brought a little closer.</p>
+        </div>
+        <button class="button button-outline" type="button" data-open-submit>Know a good one? <span aria-hidden="true">＋</span></button>
+      </div>
+
+      <form class="search-bar" id="search-form" role="search">
+        <label class="search-field">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Search communities</span>
+          <input id="search-input" name="q" type="search" placeholder="Try “book club” or “new in town”">
+        </label>
+        <label class="filter-field">
+          <span class="visually-hidden">Filter by category</span>
+          <select id="category-filter" name="category"><option value="">All interests</option></select>
+        </label>
+        <label class="filter-field">
+          <span class="visually-hidden">Filter by language</span>
+          <select id="language-filter" name="language"><option value="">Any language</option></select>
+        </label>
+        <label class="filter-field">
+          <span class="visually-hidden">Filter by region</span>
+          <select id="region-filter" name="region"><option value="">Anywhere</option></select>
+        </label>
+        <button class="button button-green search-button" type="submit">Find a community <span aria-hidden="true">↗</span></button>
+      </form>
+
+      <div class="listing-toolbar">
+        <p id="result-count" aria-live="polite">Finding communities…</p>
+        <label class="sort-control">Sort by
+          <select id="sort-filter" name="sort">
+            <option value="trending">Popular lately</option>
+            <option value="newest">Recently added</option>
+            <option value="members">Most members</option>
+          </select>
+        </label>
+      </div>
+      <div id="sample-notice" class="sample-notice" hidden>These are illustrative sample listings and counts, not real invite links. Share a community to add a real listing for review.</div>
+      <div id="community-grid" class="community-grid" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <span class="empty-mark" aria-hidden="true">⌕</span>
+        <h3>No communities found just yet.</h3>
+        <p>Try another search, or clear your filters and take a look around.</p>
+        <button class="button button-dark" type="button" data-clear-filters>Clear all filters</button>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="trust-band">
+      <div class="trust-intro">
+        <span class="trust-star" aria-hidden="true">✳</span>
+        <h2>Good communities<br>start with a good intro.</h2>
+        <p>We check listings before they appear. Invite links can change, and a format check can’t guarantee that a group is active or safe—use your judgment before joining.</p>
+      </div>
+      <div class="trust-steps">
+        <article><h3>Find your fit</h3><p>Search by interest, platform, language, or where you are.</p></article>
+        <article><h3>Meet the group</h3><p>Get a feel for the community before you follow its invite.</p></article>
+        <article><h3>Pass it along</h3><p>Share a community you love. Every new listing is reviewed first.</p></article>
+      </div>
+    </section>
+
+    <section class="closing-cta">
+      <div class="closing-doodle" aria-hidden="true">✳</div>
+      <h2>Your people are<br>one good link away.</h2>
+      <button class="button button-lime" type="button" data-open-submit>Share a community <span aria-hidden="true">↗</span></button>
+    </section>
+  </main>
+
+  <main id="detail-page" class="detail-page" hidden></main>
+  <main id="admin-page" class="admin-page" hidden>
+    <section class="admin-shell">
+      <a class="back-link" href="/">← Back to Gatherwell</a>
+      <div class="admin-heading"><div><h1>Community care, behind the scenes.</h1><p>Review new listings and community reports before they reach the directory.</p></div><span class="admin-lock">⌑ Admin only</span></div>
+      <form id="admin-login" class="admin-login">
+        <label for="admin-token">Admin token</label>
+        <div class="admin-login-row"><input id="admin-token" type="password" autocomplete="current-password" required placeholder="Enter the ADMIN_TOKEN you configured"><button class="button button-dark" type="submit">Open review queue</button></div>
+        <p id="admin-message" class="form-message" role="status"></p>
+      </form>
+      <div id="admin-queue" hidden>
+        <div class="queue-heading"><h2>Waiting for review</h2><button id="admin-sign-out" class="plain-button" type="button">Sign out</button></div>
+        <div id="submission-queue" class="admin-list"></div>
+        <div class="queue-heading report-heading"><h2>Community reports</h2></div>
+        <div id="report-queue" class="admin-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark footer-wordmark" href="/"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>gatherwell</span></a>
+    <p>A directory for the places we find our people.</p>
+    <div><a href="/#how-it-works">Our approach</a><a href="/admin">Moderator sign in</a></div>
+    <small>Gatherwell is an independent project. Community links are shared by visitors and may change.</small>
+  </footer>
+
+  <dialog id="submit-dialog" class="form-dialog">
+    <form id="submission-form" method="dialog" class="dialog-content">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close form">×</button>
+      <p class="dialog-kicker">A good thing is better shared</p>
+      <h2>Introduce us to your community.</h2>
+      <p class="dialog-copy">Listings are reviewed by a person before publishing. A link check can’t confirm that a group is active or safe.</p>
+      <label>Community name<input name="name" required minlength="3" maxlength="80" placeholder="The Saturday Sketch Club"></label>
+      <div class="form-row">
+        <label>Platform<select name="platform" data-meta="platforms" required></select></label>
+        <label>Interest<select name="category" data-meta="categories" required></select></label>
+      </div>
+      <div class="form-row">
+        <label>Language<select name="language" data-meta="languages" required></select></label>
+        <label>Region<select name="region" data-meta="regions" required></select></label>
+      </div>
+      <label>Community invite link<input name="inviteUrl" type="url" required maxlength="500" placeholder="https://…"><small>Only links from the supported platform are accepted.</small></label>
+      <label>Approximate member count <span class="optional-label">optional</span><input name="members" type="number" min="0" max="100000000" step="1" placeholder="e.g. 250"></label>
+      <label>What makes it a good place to join?<textarea name="description" required minlength="20" maxlength="500" rows="3" placeholder="Tell people what the community is about…"></textarea></label>
+      <label>Tags <span class="optional-label">optional</span><input name="tags" maxlength="120" placeholder="e.g. beginners, book club, local"></label>
+      <p id="submission-message" class="form-message" role="status"></p>
+      <button class="button button-green submit-form-button" type="submit">Send for review <span aria-hidden="true">↗</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="report-dialog" class="form-dialog">
+    <form id="report-form" method="dialog" class="dialog-content">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close form">×</button>
+      <p class="dialog-kicker">Help us keep things welcoming</p>
+      <h2>Tell us what’s up.</h2>
+      <label>Reason<select name="reason" required><option value="">Choose one</option><option>Expired invite</option><option>Spam or misleading</option><option>Unsafe or abusive</option><option>Other</option></select></label>
+      <label>Anything else? <span class="optional-label">optional</span><textarea name="details" maxlength="400" rows="3" placeholder="Add context for the moderator…"></textarea></label>
+      <p id="report-message" class="form-message" role="status"></p>
+      <button class="button button-dark submit-form-button" type="submit">Send report</button>
+    </form>
+  </dialog>
+</body>
+</html>
